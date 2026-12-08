@@ -66,7 +66,13 @@ export const metadata: Metadata = {
     : undefined,
 };
 
+// Zoom stays enabled (no maximumScale / userScalable) — pinch-zoom is the only
+// way to read a small photo or a dense table in the field. No viewportFit:
+// "cover" would draw under the home indicator and make the fixed tab bar
+// depend on safe-area insets; the default keeps content clear of it.
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#08090A",
 };
 

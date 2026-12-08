@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useScrollLock } from "@/lib/scroll-lock";
 import {
   READING_FIELDS,
   READING_TARGETS,
@@ -49,6 +50,7 @@ export function ReadingSheet({
   onLog: (kind: ReadingKind, values: ReadingValues) => Promise<void>;
   onClose: () => void;
 }) {
+  useScrollLock();
   const tz = useTimeZone();
   const [kind, setKind] = useState<ReadingKind>(initialKind);
   const [sheets, setSheets] = useState<Record<ReadingKind, SheetState>>(() => ({
