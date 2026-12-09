@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useScrollLock } from "@/lib/scroll-lock";
 import type { AddedProduct } from "@/lib/visit";
 
 const keyOf = (product: string) => product.trim().toLocaleLowerCase();
@@ -46,6 +47,7 @@ function AmountSheet({
   onRemove: () => void;
   onClose: () => void;
 }) {
+  useScrollLock();
   const [amount, setAmount] = useState(initialAmount);
   const picks = [
     ...(initialAmount ? [initialAmount] : []),
