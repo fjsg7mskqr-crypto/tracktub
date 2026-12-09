@@ -2,6 +2,7 @@
 
 import "./photo-viewer.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { lockBodyScroll } from "@/lib/scroll-lock";
 
 /** One photo the viewer can show. Shared by the report and the visit screen. */
 export type ViewerPhoto = {
@@ -55,10 +56,9 @@ export function PhotoViewer({
     const dialog = ref.current;
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockBodyScroll();
     return () => {
-      document.body.style.overflow = overflow;
+      unlock();
       if (dialog.open) dialog.close();
     };
   }, []);

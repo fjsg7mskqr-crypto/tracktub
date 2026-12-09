@@ -48,7 +48,7 @@ export default async function InvitePage({
     : "No visits, billing or other people.";
 
   return (
-    <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
+    <div style={{ background: "var(--bg)", minHeight: "100dvh" }}>
       <div
         className="container"
         style={{ maxWidth: 480, padding: "26px 18px 70px" }}

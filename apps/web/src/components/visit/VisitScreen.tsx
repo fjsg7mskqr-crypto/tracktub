@@ -24,6 +24,7 @@ import {
   type ReadingField,
   type ReadingKind,
 } from "@/lib/readings";
+import { useScrollLock } from "@/lib/scroll-lock";
 import { formatShortDate, formatTime } from "@/lib/time";
 import { useTimeZone } from "@/components/app/TimeZone";
 import type { CleaningStepCode } from "@/lib/types";
@@ -1127,6 +1128,7 @@ function LastShotViewer({
   onClose: () => void;
 }) {
   const tz = useTimeZone();
+  useScrollLock(shot !== null);
   if (!shot) return null;
   const label = PHOTO_KINDS[kind].label;
   return (
